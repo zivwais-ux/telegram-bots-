@@ -1,3 +1,5 @@
 python-telegram-bot==22.8
 flask==3.1.0
-
+yfinance==1.5.2
+requests==2.32.3
+pandas==3.0.5

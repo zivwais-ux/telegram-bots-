@@ -1,0 +1,5 @@
+scanner.db
+leads.db
+__pycache__/
+*.pyc
+.pytest_cache/
