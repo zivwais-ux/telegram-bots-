@@ -60,59 +60,14 @@ def send_telegram_notification(name, company, email, phone, notes):
 
 @app.route('/', methods=['GET'])
 def home():
-    return '''<!DOCTYPE html>
-<html dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>טופס Lead</title>
-    <style>
-        body { font-family: Arial; padding: 20px; }
-        form { max-width: 400px; }
-        input, textarea { width: 100%; padding: 10px; margin: 10px 0; }
-        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <h1>הוסף Lead</h1>
-    <form id="leadForm">
-        <input type="text" id="name" placeholder="שם" required><br>
-        <input type="text" id="company" placeholder="חברה"><br>
-        <input type="email" id="email" placeholder="מייל"><br>
-        <input type="tel" id="phone" placeholder="טלפון"><br>
-        <textarea id="notes" placeholder="הערות"></textarea><br>
-        <button type="submit">שלח</button>
-    </form>
-    <div id="message"></div>
-
-    <script>
-    document.getElementById('leadForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const data = {
-            name: document.getElementById('name').value,
-            company: document.getElementById('company').value,
-            email: document.getElementById('email').value,
-            phone: document.getElementById('phone').value,
-            notes: document.getElementById('notes').value
-        };
-        
-        try {
-            const response = await fetch('/add_lead', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(data)
-            });
-            
-            if (response.ok) {
-                document.getElementById('message').innerHTML = '✅ Lead נוסף!';
-                document.getElementById('leadForm').reset();
-            }
-        } catch (error) {
-            document.getElementById('message').innerHTML = '❌ שגיאה: ' + error;
+    return jsonify({
+        "status": "ok",
+        "message": "Lead Bot API is running",
+        "endpoints": {
+            "POST /add_lead": "Add a new lead (JSON body: name, company, email, phone, notes)",
+            "GET /leads": "List all leads"
         }
-    });
-    </script>
-</body>
-</html>'''
+    }), 200
 
 @app.route('/add_lead', methods=['POST'])
 def add_lead_from_web():
